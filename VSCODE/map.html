@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Nearby Petrol Pumps</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        #map {
+            height: 100vh;
+            width: 100%;
+        }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <div id="map"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        function initMap(lat, lon) {
+            const map = L.map('map').setView([lat, lon], 14);
+
+            // Load OSM tiles
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; OpenStreetMap contributors'
+            }).addTo(map);
+
+            // Your location marker
+            L.marker([lat, lon]).addTo(map).bindPopup("<b>Your Location</b>").openPopup();
+
+            // Overpass API query for petrol pumps
+            const query = `
+                [out:json];
+                (
+                  node["amenity"="fuel"](around:5000,${lat},${lon});
+                  way["amenity"="fuel"](around:5000,${lat},${lon});
+                  relation["amenity"="fuel"](around:5000,${lat},${lon});
+                );
+                out center;
+            `;
+
+            fetch("https://overpass-api.de/api/interpreter", {
+                method: "POST",
+                body: new URLSearchParams({ data: query })
+            })
+            .then(res => res.json())
+            .then(data => {
+                const pumps = data.elements;
+                if (pumps.length === 0) {
+                    alert("No petrol pumps found nearby.");
+                }
+                pumps.forEach(p => {
+                    const pumpLat = p.lat || (p.center && p.center.lat);
+                    const pumpLon = p.lon || (p.center && p.center.lon);
+                    const name = p.tags && p.tags.name ? p.tags.name : "Unnamed Fuel Station";
+
+                    if (pumpLat && pumpLon) {
+                        L.marker([pumpLat, pumpLon])
+                          .addTo(map)
+                          .bindPopup(`<b>${name}</b>`);
+                    }
+                });
+            })
+            .catch(err => {
+                console.error("Error fetching petrol pumps:", err);
+                alert("Failed to fetch petrol pumps.");
+            });
+        }
+
+        // Get user's current location
+        if ("geolocation" in navigator) {
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    const lat = position.coords.latitude;
+                    const lon = position.coords.longitude;
+                    initMap(lat, lon);
+                },
+                (error) => {
+                    alert("Location access denied or unavailable. Using default location.");
+                    // Default to New Delhi if location blocked
+                    initMap(28.6139, 77.2090);
+                }
+            );
+        } else {
+            alert("Geolocation not supported by your browser.");
+            initMap(28.6139, 77.2090); // New Delhi fallback
+        }
+    </script>
+</body>
+</html>

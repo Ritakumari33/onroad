@@ -1,0 +1,51 @@
+body{
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+background-color: aqua;
+
+}
+.slider{
+    height: 350px;
+    margin: auto;
+    position: relative;
+    width: 80%;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+
+}
+.row{
+    display: flex;
+    width: calc(250px*18);
+    animation: scroll 25s linear infinite;
+
+}
+@keyframes scroll{
+0%{
+    transform: translateX(0);
+}
+100%{
+    transform: translateX(calc(-250px * 9));
+}
+}
+.column{
+    height: 250px;
+    width: 250px;
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    perspective: 100px;
+
+}
+.column img {
+    width: 100%;
+    transition: transform 1s;
+
+}
+ .column img:hover{
+    transform: translateZ(20px);
+}
+

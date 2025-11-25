@@ -1,0 +1,111 @@
+*{
+margin: 0;
+padding: 0;
+}
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #a3c7fc;
+  color: #333;
+}
+
+/* Sidebar */
+.sidebar {
+  background: linear-gradient(135deg, #1e3a8a, #2563eb);
+  color: white;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  width: 260px;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+}
+.sidebar h2 {
+  font-size: 1.8rem;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+.sidebar nav a {
+  display: block;
+  padding: 0.8rem 1rem;
+  margin-bottom: 0.5rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+.sidebar nav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Top Bar */
+.top-bar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 2rem;
+}
+.top-bar button {
+  background-color: #e2e8f0;
+  color: #1a202c;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+/* Cards */
+.card {
+  background-color: #ffffff;
+  border-radius: 1rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+  padding: 2rem;
+  text-align: center;
+}
+.card p {
+  color: #6b7280;
+  font-weight: 600;
+}
+.card h3 {
+  font-size: 2rem;
+  margin-top: 1rem;
+}
+
+/* Table */
+.table {
+  background-color: #fff;
+  border-radius: 1rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+.table th {
+  background-color: #f9fafb;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.table td, .table th {
+  padding: 1rem;
+  vertical-align: middle;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: #3b82f6;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  color: white;
+  font-weight: 600;
+  transition: background-color 0.3s;
+}
+.btn-primary:hover {
+  background-color: #2563eb;
+}
+
+.btn-danger {
+  background-color: #ef4444;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  color: white;
+  font-weight: 600;
+  transition: background-color 0.3s;
+}
+.btn-danger:hover {
+  background-color: #dc2626;
+}

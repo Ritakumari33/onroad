@@ -1,0 +1,254 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: arial;
+}
+body, html{
+    width: 100%;
+    height: 100%;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.main-container{
+    width: 100%;
+    height: 100%;
+    background-color: #fff;
+}
+nav{
+    width: 100%;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #f1f1f1;
+    position: fixed;
+    padding: 0 15px;
+    box-shadow: 2px 2px 15px #bfbfbf;
+    z-index: 9;
+}
+.logo p{
+    font-family: cursive;
+    font-size: 1.8rem;
+    color: rgb(232, 3, 3);
+}
+.doc img{
+    width: 400px;
+    height: 600px;
+    font-size: 4rem;
+    object-fit: cover;
+    background-position-x: 30%;
+    filter: drop-shadow(5px 5px 15px #333);
+}
+ul{
+    list-style-type: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+li a{
+    padding: 15px;
+    color: black;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-family: arial;
+    transition: all ease 1s;
+    
+}
+li a:hover{
+    color: rgb(174, 20, 20);
+   
+}
+.hero-sec{
+    font-size: 4rem;
+    word-spacing: 3px;
+    padding-top: 70px;
+}
+.smalltxt{
+    font-size: 1rem;
+    width: 600px;
+    padding-top: 120px;
+    color: #111111d6;
+}
+.hero-sec p{
+    margin-top: -100px;
+    font-weight: 100;
+}
+.hero-sec span{
+    background-color: rgb(232, 3, 3);
+    padding: 0 5px;
+    border-radius: 0 10px;
+    color: #fff;
+}
+
+.someinfo{
+    width: 98%;
+    height: 50vh;
+    margin-inline: auto;
+    background-color: #fff;
+    margin-top: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    box-shadow: 2px 2px 15px #bfbfbf;
+    border-radius: 5px;
+}
+.com{
+    border-radius: 5px;
+}
+.someinfo .ophrs{
+    width: 30%;
+    height: 40vh;
+    border: 1.5px solid rgb(232, 3, 3);
+    font-size: 1.1rem;
+}
+.daytime{
+    display: flex;
+    color: #111;
+}
+.someinfo .ophrs h2{
+    font-size: 1.5rem;
+    padding: 5px 10px;
+}
+.someinfo .ophrs .day{
+    padding: 10px;
+}
+.someinfo .ophrs .time{
+   padding: 10px;
+}
+ .someinfo .ophrs .day p{
+    padding: 10px;
+ }
+ .someinfo .ophrs .time p{
+    padding: 10px;
+ }
+.someinfo .emergency{
+    width: 25%;
+    height: 40vh;
+    border: 1.5px solid rgb(232, 3, 3);
+}
+.someinfo .appoint{
+    width: 30%;
+    height: 40vh;
+    border: 1.5px solid rgb(232, 3, 3);
+}
+
+.services{
+    width: 98%;
+    height: 60vh;
+    margin-inline: auto;
+    /* background-color: rgb(232, 90, 232); */
+    box-shadow: 2px 2px 15px #bfbfbf;
+    margin-top: 50px;
+    border-radius: 5px;
+}
+.services h1{
+    padding: 15px;
+    text-align: center;
+    border-radius: 15px;
+    font-weight: 500;
+}
+.service-cards{
+    width: 90%;
+    height: 45vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    margin-inline: auto;
+}
+.service-cards .crds{
+    width: 22%;
+    height: 40vh;
+    border: 1.5px solid rgb(232, 3, 3);
+    border-radius: 5px;
+} 
+.emg-call{
+    background-color: #f1f1f1;
+    width: 90%;
+    height: 25%;
+    border-radius: 50px;
+    margin-inline: auto;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.emg-call:hover{
+    background-color: rgba(232, 3, 3, 0.747);
+    cursor: pointer;
+    color: #fff;
+}
+.emg-call img{
+    width: 30px;
+    height: 30px;
+}
+.emg-call p{
+    font-size: 1.2rem;
+    padding-inline: 15px;
+}
+.emergency p{
+    padding: 20px;
+}
+
+
+/*footer all properties are started from here*/
+
+.footer{
+    width: 100%;
+    height: 40%;
+    background: #c2bfbf;
+    padding: 30px 200px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+}
+
+.footer-heading{
+    font-size: 1.1rem;
+    font-family:arial;
+    
+}
+
+.footer .col{  
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+}
+
+.footer .col li{
+    list-style-type: none;
+}
+
+/* footer logo */
+
+.logo-address{
+   
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    flex-direction: column;
+    justify-content: center;
+}
+.logo .address i{
+    font-size: 1.5rem;
+}
+
+.logo .address p{
+    font-size: 1.2rem;
+    text-wrap: wrap;
+    width: 200px;
+}    
+
+
+
+/* footer telephone */
+
+.telephone i{
+    font-size: 1.5rem;
+}
+.telephone p{
+    font-size: 1rem;
+}
+
+
